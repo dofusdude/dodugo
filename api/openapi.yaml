@@ -17371,6 +17371,7 @@ components:
           ignore_int_max: true
           formatted: formatted
         is_weapon: true
+        enhanceable: true
         pods: 5
         parent_set: {}
         critical_hit_probability: 2
@@ -17432,6 +17433,12 @@ components:
           nullable: true
           type: array
         is_weapon:
+          nullable: true
+          type: boolean
+        enhanceable:
+          description: "Whether smithmagic can modify the item, from the game's own\
+            \ item flag (ItemFlags.Enhanceable). Only present when requested with\
+            \ fields[item]=enhanceable."
           nullable: true
           type: boolean
         pods:
@@ -17904,6 +17911,7 @@ components:
             ignore_int_max: true
             formatted: formatted
           is_weapon: true
+          enhanceable: true
           pods: 5
           parent_set: {}
           critical_hit_probability: 2
@@ -17975,6 +17983,7 @@ components:
             ignore_int_max: true
             formatted: formatted
           is_weapon: true
+          enhanceable: true
           pods: 5
           parent_set: {}
           critical_hit_probability: 2
@@ -18290,6 +18299,7 @@ components:
           id: 6
           name: name
         is_weapon: true
+        enhanceable: true
         level: 6
         pods: 1
         image_urls:
@@ -18358,6 +18368,10 @@ components:
           $ref: "#/components/schemas/TranslatedId"
         is_weapon:
           type: boolean
+        enhanceable:
+          description: "Whether smithmagic can modify the item, from the game's own\
+            \ item flag (ItemFlags.Enhanceable)."
+          type: boolean
         level:
           type: integer
         pods:
@@ -18399,6 +18413,7 @@ components:
           id: 6
           name: name
         is_weapon: true
+        enhanceable: true
         level: 6
         pods: 1
         image_urls:
@@ -18476,6 +18491,10 @@ components:
           description: always true when the item is a weapon. Many fields are now
             available. Always check for this flag first when getting single equipment
             items.
+          type: boolean
+        enhanceable:
+          description: "Whether smithmagic can modify the item, from the game's own\
+            \ item flag (ItemFlags.Enhanceable)."
           type: boolean
         level:
           type: integer

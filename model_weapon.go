@@ -26,6 +26,8 @@ type Weapon struct {
 	Type *TranslatedId `json:"type,omitempty"`
 	// always true when the item is a weapon. Many fields are now available. Always check for this flag first when getting single equipment items.
 	IsWeapon *bool `json:"is_weapon,omitempty"`
+	// Whether smithmagic can modify the item, from the game's own item flag (ItemFlags.Enhanceable).
+	Enhanceable *bool `json:"enhanceable,omitempty"`
 	Level *int32 `json:"level,omitempty"`
 	Pods *int32 `json:"pods,omitempty"`
 	ImageUrls *Images `json:"image_urls,omitempty"`
@@ -215,6 +217,38 @@ func (o *Weapon) HasIsWeapon() bool {
 // SetIsWeapon gets a reference to the given bool and assigns it to the IsWeapon field.
 func (o *Weapon) SetIsWeapon(v bool) {
 	o.IsWeapon = &v
+}
+
+// GetEnhanceable returns the Enhanceable field value if set, zero value otherwise.
+func (o *Weapon) GetEnhanceable() bool {
+	if o == nil || IsNil(o.Enhanceable) {
+		var ret bool
+		return ret
+	}
+	return *o.Enhanceable
+}
+
+// GetEnhanceableOk returns a tuple with the Enhanceable field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Weapon) GetEnhanceableOk() (*bool, bool) {
+	if o == nil || IsNil(o.Enhanceable) {
+		return nil, false
+	}
+	return o.Enhanceable, true
+}
+
+// HasEnhanceable returns a boolean if a field has been set.
+func (o *Weapon) HasEnhanceable() bool {
+	if o != nil && !IsNil(o.Enhanceable) {
+		return true
+	}
+
+	return false
+}
+
+// SetEnhanceable gets a reference to the given bool and assigns it to the Enhanceable field.
+func (o *Weapon) SetEnhanceable(v bool) {
+	o.Enhanceable = &v
 }
 
 // GetLevel returns the Level field value if set, zero value otherwise.
@@ -647,6 +681,9 @@ func (o Weapon) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.IsWeapon) {
 		toSerialize["is_weapon"] = o.IsWeapon
+	}
+	if !IsNil(o.Enhanceable) {
+		toSerialize["enhanceable"] = o.Enhanceable
 	}
 	if !IsNil(o.Level) {
 		toSerialize["level"] = o.Level

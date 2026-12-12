@@ -1987,6 +1987,7 @@ paths:
             - conditions
             - effects
             - is_weapon
+            - enhanceable
             - pods
             - parent_set
             - critical_hit_probability
@@ -2577,6 +2578,7 @@ paths:
             - conditions
             - effects
             - is_weapon
+            - enhanceable
             - pods
             - parent_set
             - critical_hit_probability
@@ -4446,20 +4448,20 @@ components:
   schemas:
     ListItemGeneral:
       example:
-        level: 5
-        item_subtype:
-          name_id: name_id
-          ankama_id: 1
+        ankama_id: 0
         name: name
+        type:
+          id: 6
+          name: name
+        item_subtype:
+          ankama_id: 1
+          name_id: name_id
+        level: 5
         image_urls:
-          sd: sd
           icon: icon
+          sd: sd
           hq: hq
           hd: hd
-        type:
-          name: name
-          id: 6
-        ankama_id: 0
       properties:
         ankama_id:
           type: integer
@@ -4480,57 +4482,58 @@ components:
         id: r5b3ia3ectz8q
     ListItem:
       example:
-        critical_hit_probability: 2
-        parent_set: ""
+        ankama_id: 0
+        name: name
+        type:
+          id: 6
+          name: name
         level: 6
-        is_weapon: true
-        recipe:
-        - quantity: 5
-          item_subtype: item_subtype
-          item_ankama_id: 1
-        - quantity: 5
-          item_subtype: item_subtype
-          item_ankama_id: 1
         image_urls:
-          sd: sd
           icon: icon
+          sd: sd
           hq: hq
           hd: hd
+        recipe:
+        - item_ankama_id: 1
+          item_subtype: item_subtype
+          quantity: 5
+        - item_ankama_id: 1
+          item_subtype: item_subtype
+          quantity: 5
         description: description
+        conditions: ""
+        effects:
+        - int_minimum: 1
+          int_maximum: 5
+          type:
+            id: 5
+            name: name
+            is_active: true
+            is_meta: true
+          ignore_int_min: true
+          ignore_int_max: true
+          formatted: formatted
+        - int_minimum: 1
+          int_maximum: 5
+          type:
+            id: 5
+            name: name
+            is_active: true
+            is_meta: true
+          ignore_int_min: true
+          ignore_int_max: true
+          formatted: formatted
+        is_weapon: true
+        enhanceable: true
+        pods: 5
+        parent_set: ""
+        critical_hit_probability: 2
+        critical_hit_bonus: 7
+        max_cast_per_turn: 9
+        ap_cost: 3
         range:
           min: 2
           max: 4
-        type:
-          name: name
-          id: 6
-        effects:
-        - ignore_int_min: true
-          ignore_int_max: true
-          formatted: formatted
-          int_maximum: 5
-          type:
-            is_active: true
-            is_meta: true
-            name: name
-            id: 5
-          int_minimum: 1
-        - ignore_int_min: true
-          ignore_int_max: true
-          formatted: formatted
-          int_maximum: 5
-          type:
-            is_active: true
-            is_meta: true
-            name: name
-            id: 5
-          int_minimum: 1
-        max_cast_per_turn: 9
-        name: name
-        ap_cost: 3
-        pods: 5
-        conditions: ""
-        critical_hit_bonus: 7
-        ankama_id: 0
       properties:
         ankama_id:
           type: integer
@@ -4564,6 +4567,12 @@ components:
         is_weapon:
           nullable: true
           type: boolean
+        enhanceable:
+          description: "Whether smithmagic can modify the item, from the game's own\
+            \ item flag (ItemFlags.Enhanceable). Only present when requested with\
+            \ fields[item]=enhanceable."
+          nullable: true
+          type: boolean
         pods:
           nullable: true
           type: integer
@@ -4592,9 +4601,9 @@ components:
         id: t7g4fratmdgkx
     Recipe:
       example:
-        quantity: 5
-        item_subtype: item_subtype
         item_ankama_id: 1
+        item_subtype: item_subtype
+        quantity: 5
       properties:
         item_ankama_id:
           type: integer
@@ -4609,16 +4618,16 @@ components:
         id: mb2ht06tym8se
     Effect:
       example:
+        int_minimum: 1
+        int_maximum: 5
+        type:
+          id: 5
+          name: name
+          is_active: true
+          is_meta: true
         ignore_int_min: true
         ignore_int_max: true
         formatted: formatted
-        int_maximum: 5
-        type:
-          is_active: true
-          is_meta: true
-          name: name
-          id: 5
-        int_minimum: 1
       properties:
         int_minimum:
           description: "minimum int value, can be a single if ignore_int_max and no\
@@ -4651,10 +4660,10 @@ components:
         id: frixo5s02x57v
     EffectType:
       example:
+        id: 5
+        name: name
         is_active: true
         is_meta: true
-        name: name
-        id: 5
       properties:
         id:
           type: integer
@@ -4686,8 +4695,8 @@ components:
         \ take some time (up to hours if all data is completely generated from scratch).\
         \ Because of this, they can be null if they are not yet rendered."
       example:
-        sd: sd
         icon: icon
+        sd: sd
         hq: hq
         hd: hd
       properties:
@@ -4713,48 +4722,48 @@ components:
         id: ebvisb0pnf46t
     Resource:
       example:
-        effects:
-        - ignore_int_min: true
-          ignore_int_max: true
-          formatted: formatted
-          int_maximum: 5
-          type:
-            is_active: true
-            is_meta: true
-            name: name
-            id: 5
-          int_minimum: 1
-        - ignore_int_min: true
-          ignore_int_max: true
-          formatted: formatted
-          int_maximum: 5
-          type:
-            is_active: true
-            is_meta: true
-            name: name
-            id: 5
-          int_minimum: 1
-        level: 6
+        ankama_id: 0
         name: name
-        recipe:
-        - quantity: 5
-          item_subtype: item_subtype
-          item_ankama_id: 1
-        - quantity: 5
-          item_subtype: item_subtype
-          item_ankama_id: 1
         description: description
+        type:
+          id: 6
+          name: name
+        level: 6
+        pods: 1
         image_urls:
-          sd: sd
           icon: icon
+          sd: sd
           hq: hq
           hd: hd
-        pods: 1
-        type:
-          name: name
-          id: 6
+        effects:
+        - int_minimum: 1
+          int_maximum: 5
+          type:
+            id: 5
+            name: name
+            is_active: true
+            is_meta: true
+          ignore_int_min: true
+          ignore_int_max: true
+          formatted: formatted
+        - int_minimum: 1
+          int_maximum: 5
+          type:
+            id: 5
+            name: name
+            is_active: true
+            is_meta: true
+          ignore_int_min: true
+          ignore_int_max: true
+          formatted: formatted
         conditions: ""
-        ankama_id: 0
+        recipe:
+        - item_ankama_id: 1
+          item_subtype: item_subtype
+          quantity: 5
+        - item_ankama_id: 1
+          item_subtype: item_subtype
+          quantity: 5
       properties:
         ankama_id:
           type: integer
@@ -4791,36 +4800,36 @@ components:
         id: 10otndsm7bw3k
     EquipmentSet:
       example:
-        effects:
-          key:
-          - ignore_int_min: true
-            ignore_int_max: true
-            formatted: formatted
-            int_maximum: 5
-            type:
-              is_active: true
-              is_meta: true
-              name: name
-              id: 5
-            int_minimum: 1
-          - ignore_int_min: true
-            ignore_int_max: true
-            formatted: formatted
-            int_maximum: 5
-            type:
-              is_active: true
-              is_meta: true
-              name: name
-              id: 5
-            int_minimum: 1
-        contains_cosmetics: true
-        highest_equipment_level: 1
+        ankama_id: 0
         name: name
-        contains_cosmetics_only: true
         equipment_ids:
         - 6
         - 6
-        ankama_id: 0
+        effects:
+          key:
+          - int_minimum: 1
+            int_maximum: 5
+            type:
+              id: 5
+              name: name
+              is_active: true
+              is_meta: true
+            ignore_int_min: true
+            ignore_int_max: true
+            formatted: formatted
+          - int_minimum: 1
+            int_maximum: 5
+            type:
+              id: 5
+              name: name
+              is_active: true
+              is_meta: true
+            ignore_int_min: true
+            ignore_int_max: true
+            formatted: formatted
+        highest_equipment_level: 1
+        contains_cosmetics: true
+        contains_cosmetics_only: true
       properties:
         ankama_id:
           type: integer
@@ -4858,37 +4867,37 @@ components:
         id: xmkp08r20yq44
     ListEquipmentSet:
       example:
+        ankama_id: 0
+        name: name
+        items: 6
+        level: 1
         effects:
           key:
-          - ignore_int_min: true
-            ignore_int_max: true
-            formatted: formatted
+          - int_minimum: 1
             int_maximum: 5
             type:
+              id: 5
+              name: name
               is_active: true
               is_meta: true
-              name: name
-              id: 5
-            int_minimum: 1
-          - ignore_int_min: true
+            ignore_int_min: true
             ignore_int_max: true
             formatted: formatted
+          - int_minimum: 1
             int_maximum: 5
             type:
+              id: 5
+              name: name
               is_active: true
               is_meta: true
-              name: name
-              id: 5
-            int_minimum: 1
-        contains_cosmetics: true
-        level: 1
-        name: name
-        contains_cosmetics_only: true
+            ignore_int_min: true
+            ignore_int_max: true
+            formatted: formatted
         equipment_ids:
         - 5
         - 5
-        items: 6
-        ankama_id: 0
+        contains_cosmetics: true
+        contains_cosmetics_only: true
       properties:
         ankama_id:
           type: integer
@@ -4931,37 +4940,37 @@ components:
         id: jzo6pgvj144er
     Mount:
       example:
-        effects:
-        - ignore_int_min: true
-          ignore_int_max: true
-          formatted: formatted
-          int_maximum: 5
-          type:
-            is_active: true
-            is_meta: true
-            name: name
-            id: 5
-          int_minimum: 1
-        - ignore_int_min: true
-          ignore_int_max: true
-          formatted: formatted
-          int_maximum: 5
-          type:
-            is_active: true
-            is_meta: true
-            name: name
-            id: 5
-          int_minimum: 1
+        ankama_id: 0
         name: name
+        family:
+          ankama_id: 6
+          name: name
         image_urls:
-          sd: sd
           icon: icon
+          sd: sd
           hq: hq
           hd: hd
-        family:
-          name: name
-          ankama_id: 6
-        ankama_id: 0
+        effects:
+        - int_minimum: 1
+          int_maximum: 5
+          type:
+            id: 5
+            name: name
+            is_active: true
+            is_meta: true
+          ignore_int_min: true
+          ignore_int_max: true
+          formatted: formatted
+        - int_minimum: 1
+          int_maximum: 5
+          type:
+            id: 5
+            name: name
+            is_active: true
+            is_meta: true
+          ignore_int_min: true
+          ignore_int_max: true
+          formatted: formatted
       properties:
         ankama_id:
           type: integer
@@ -4983,113 +4992,115 @@ components:
     ListItems:
       example:
         _links:
+          first: first
+          prev: prev
           next: next
           last: last
-          prev: prev
-          first: first
         items:
-        - critical_hit_probability: 2
-          parent_set: ""
+        - ankama_id: 0
+          name: name
+          type:
+            id: 6
+            name: name
           level: 6
-          is_weapon: true
-          recipe:
-          - quantity: 5
-            item_subtype: item_subtype
-            item_ankama_id: 1
-          - quantity: 5
-            item_subtype: item_subtype
-            item_ankama_id: 1
           image_urls:
-            sd: sd
             icon: icon
+            sd: sd
             hq: hq
             hd: hd
+          recipe:
+          - item_ankama_id: 1
+            item_subtype: item_subtype
+            quantity: 5
+          - item_ankama_id: 1
+            item_subtype: item_subtype
+            quantity: 5
           description: description
+          conditions: ""
+          effects:
+          - int_minimum: 1
+            int_maximum: 5
+            type:
+              id: 5
+              name: name
+              is_active: true
+              is_meta: true
+            ignore_int_min: true
+            ignore_int_max: true
+            formatted: formatted
+          - int_minimum: 1
+            int_maximum: 5
+            type:
+              id: 5
+              name: name
+              is_active: true
+              is_meta: true
+            ignore_int_min: true
+            ignore_int_max: true
+            formatted: formatted
+          is_weapon: true
+          enhanceable: true
+          pods: 5
+          parent_set: ""
+          critical_hit_probability: 2
+          critical_hit_bonus: 7
+          max_cast_per_turn: 9
+          ap_cost: 3
           range:
             min: 2
             max: 4
-          type:
-            name: name
-            id: 6
-          effects:
-          - ignore_int_min: true
-            ignore_int_max: true
-            formatted: formatted
-            int_maximum: 5
-            type:
-              is_active: true
-              is_meta: true
-              name: name
-              id: 5
-            int_minimum: 1
-          - ignore_int_min: true
-            ignore_int_max: true
-            formatted: formatted
-            int_maximum: 5
-            type:
-              is_active: true
-              is_meta: true
-              name: name
-              id: 5
-            int_minimum: 1
-          max_cast_per_turn: 9
+        - ankama_id: 0
           name: name
-          ap_cost: 3
-          pods: 5
-          conditions: ""
-          critical_hit_bonus: 7
-          ankama_id: 0
-        - critical_hit_probability: 2
-          parent_set: ""
+          type:
+            id: 6
+            name: name
           level: 6
-          is_weapon: true
-          recipe:
-          - quantity: 5
-            item_subtype: item_subtype
-            item_ankama_id: 1
-          - quantity: 5
-            item_subtype: item_subtype
-            item_ankama_id: 1
           image_urls:
-            sd: sd
             icon: icon
+            sd: sd
             hq: hq
             hd: hd
+          recipe:
+          - item_ankama_id: 1
+            item_subtype: item_subtype
+            quantity: 5
+          - item_ankama_id: 1
+            item_subtype: item_subtype
+            quantity: 5
           description: description
+          conditions: ""
+          effects:
+          - int_minimum: 1
+            int_maximum: 5
+            type:
+              id: 5
+              name: name
+              is_active: true
+              is_meta: true
+            ignore_int_min: true
+            ignore_int_max: true
+            formatted: formatted
+          - int_minimum: 1
+            int_maximum: 5
+            type:
+              id: 5
+              name: name
+              is_active: true
+              is_meta: true
+            ignore_int_min: true
+            ignore_int_max: true
+            formatted: formatted
+          is_weapon: true
+          enhanceable: true
+          pods: 5
+          parent_set: ""
+          critical_hit_probability: 2
+          critical_hit_bonus: 7
+          max_cast_per_turn: 9
+          ap_cost: 3
           range:
             min: 2
             max: 4
-          type:
-            name: name
-            id: 6
-          effects:
-          - ignore_int_min: true
-            ignore_int_max: true
-            formatted: formatted
-            int_maximum: 5
-            type:
-              is_active: true
-              is_meta: true
-              name: name
-              id: 5
-            int_minimum: 1
-          - ignore_int_min: true
-            ignore_int_max: true
-            formatted: formatted
-            int_maximum: 5
-            type:
-              is_active: true
-              is_meta: true
-              name: name
-              id: 5
-            int_minimum: 1
-          max_cast_per_turn: 9
-          name: name
-          ap_cost: 3
-          pods: 5
-          conditions: ""
-          critical_hit_bonus: 7
-          ankama_id: 0
       properties:
         _links:
           $ref: "#/components/schemas/PagedLinks"
@@ -5103,74 +5114,74 @@ components:
         id: wp54br61flkau
     ListEquipmentSets:
       example:
-        sets:
-        - effects:
-            key:
-            - ignore_int_min: true
-              ignore_int_max: true
-              formatted: formatted
-              int_maximum: 5
-              type:
-                is_active: true
-                is_meta: true
-                name: name
-                id: 5
-              int_minimum: 1
-            - ignore_int_min: true
-              ignore_int_max: true
-              formatted: formatted
-              int_maximum: 5
-              type:
-                is_active: true
-                is_meta: true
-                name: name
-                id: 5
-              int_minimum: 1
-          contains_cosmetics: true
-          level: 1
-          name: name
-          contains_cosmetics_only: true
-          equipment_ids:
-          - 5
-          - 5
-          items: 6
-          ankama_id: 0
-        - effects:
-            key:
-            - ignore_int_min: true
-              ignore_int_max: true
-              formatted: formatted
-              int_maximum: 5
-              type:
-                is_active: true
-                is_meta: true
-                name: name
-                id: 5
-              int_minimum: 1
-            - ignore_int_min: true
-              ignore_int_max: true
-              formatted: formatted
-              int_maximum: 5
-              type:
-                is_active: true
-                is_meta: true
-                name: name
-                id: 5
-              int_minimum: 1
-          contains_cosmetics: true
-          level: 1
-          name: name
-          contains_cosmetics_only: true
-          equipment_ids:
-          - 5
-          - 5
-          items: 6
-          ankama_id: 0
         _links:
+          first: first
+          prev: prev
           next: next
           last: last
-          prev: prev
-          first: first
+        sets:
+        - ankama_id: 0
+          name: name
+          items: 6
+          level: 1
+          effects:
+            key:
+            - int_minimum: 1
+              int_maximum: 5
+              type:
+                id: 5
+                name: name
+                is_active: true
+                is_meta: true
+              ignore_int_min: true
+              ignore_int_max: true
+              formatted: formatted
+            - int_minimum: 1
+              int_maximum: 5
+              type:
+                id: 5
+                name: name
+                is_active: true
+                is_meta: true
+              ignore_int_min: true
+              ignore_int_max: true
+              formatted: formatted
+          equipment_ids:
+          - 5
+          - 5
+          contains_cosmetics: true
+          contains_cosmetics_only: true
+        - ankama_id: 0
+          name: name
+          items: 6
+          level: 1
+          effects:
+            key:
+            - int_minimum: 1
+              int_maximum: 5
+              type:
+                id: 5
+                name: name
+                is_active: true
+                is_meta: true
+              ignore_int_min: true
+              ignore_int_max: true
+              formatted: formatted
+            - int_minimum: 1
+              int_maximum: 5
+              type:
+                id: 5
+                name: name
+                is_active: true
+                is_meta: true
+              ignore_int_min: true
+              ignore_int_max: true
+              formatted: formatted
+          equipment_ids:
+          - 5
+          - 5
+          contains_cosmetics: true
+          contains_cosmetics_only: true
       properties:
         _links:
           $ref: "#/components/schemas/PagedLinks"
@@ -5185,73 +5196,73 @@ components:
     ListMounts:
       example:
         _links:
+          first: first
+          prev: prev
           next: next
           last: last
-          prev: prev
-          first: first
         items:
-        - effects:
-          - ignore_int_min: true
-            ignore_int_max: true
-            formatted: formatted
-            int_maximum: 5
-            type:
-              is_active: true
-              is_meta: true
-              name: name
-              id: 5
-            int_minimum: 1
-          - ignore_int_min: true
-            ignore_int_max: true
-            formatted: formatted
-            int_maximum: 5
-            type:
-              is_active: true
-              is_meta: true
-              name: name
-              id: 5
-            int_minimum: 1
+        - ankama_id: 0
           name: name
+          family:
+            ankama_id: 6
+            name: name
           image_urls:
-            sd: sd
             icon: icon
+            sd: sd
             hq: hq
             hd: hd
-          family:
-            name: name
-            ankama_id: 6
-          ankama_id: 0
-        - effects:
-          - ignore_int_min: true
-            ignore_int_max: true
-            formatted: formatted
+          effects:
+          - int_minimum: 1
             int_maximum: 5
             type:
+              id: 5
+              name: name
               is_active: true
               is_meta: true
-              name: name
-              id: 5
-            int_minimum: 1
-          - ignore_int_min: true
+            ignore_int_min: true
             ignore_int_max: true
             formatted: formatted
+          - int_minimum: 1
             int_maximum: 5
             type:
+              id: 5
+              name: name
               is_active: true
               is_meta: true
-              name: name
-              id: 5
-            int_minimum: 1
+            ignore_int_min: true
+            ignore_int_max: true
+            formatted: formatted
+        - ankama_id: 0
           name: name
+          family:
+            ankama_id: 6
+            name: name
           image_urls:
-            sd: sd
             icon: icon
+            sd: sd
             hq: hq
             hd: hd
-          family:
-            name: name
-            ankama_id: 6
-          ankama_id: 0
+          effects:
+          - int_minimum: 1
+            int_maximum: 5
+            type:
+              id: 5
+              name: name
+              is_active: true
+              is_meta: true
+            ignore_int_min: true
+            ignore_int_max: true
+            formatted: formatted
+          - int_minimum: 1
+            int_maximum: 5
+            type:
+              id: 5
+              name: name
+              is_active: true
+              is_meta: true
+            ignore_int_min: true
+            ignore_int_max: true
+            formatted: formatted
       properties:
         _links:
           $ref: "#/components/schemas/PagedLinks"
@@ -5265,10 +5276,10 @@ components:
         id: 67iikn0tj64zs
     PagedLinks:
       example:
+        first: first
+        prev: prev
         next: next
         last: last
-        prev: prev
-        first: first
       properties:
         first:
           nullable: true
@@ -5345,50 +5356,51 @@ components:
       x-examples: {}
     Equipment:
       example:
-        effects:
-        - ignore_int_min: true
-          ignore_int_max: true
-          formatted: formatted
-          int_maximum: 5
-          type:
-            is_active: true
-            is_meta: true
-            name: name
-            id: 5
-          int_minimum: 1
-        - ignore_int_min: true
-          ignore_int_max: true
-          formatted: formatted
-          int_maximum: 5
-          type:
-            is_active: true
-            is_meta: true
-            name: name
-            id: 5
-          int_minimum: 1
-        parent_set: ""
-        level: 6
-        is_weapon: true
+        ankama_id: 0
         name: name
-        recipe:
-        - quantity: 5
-          item_subtype: item_subtype
-          item_ankama_id: 1
-        - quantity: 5
-          item_subtype: item_subtype
-          item_ankama_id: 1
         description: description
+        type:
+          id: 6
+          name: name
+        is_weapon: true
+        enhanceable: true
+        level: 6
+        pods: 1
         image_urls:
-          sd: sd
           icon: icon
+          sd: sd
           hq: hq
           hd: hd
-        pods: 1
-        type:
-          name: name
-          id: 6
+        effects:
+        - int_minimum: 1
+          int_maximum: 5
+          type:
+            id: 5
+            name: name
+            is_active: true
+            is_meta: true
+          ignore_int_min: true
+          ignore_int_max: true
+          formatted: formatted
+        - int_minimum: 1
+          int_maximum: 5
+          type:
+            id: 5
+            name: name
+            is_active: true
+            is_meta: true
+          ignore_int_min: true
+          ignore_int_max: true
+          formatted: formatted
         conditions: ""
-        ankama_id: 0
+        recipe:
+        - item_ankama_id: 1
+          item_subtype: item_subtype
+          quantity: 5
+        - item_ankama_id: 1
+          item_subtype: item_subtype
+          quantity: 5
+        parent_set: ""
       properties:
         ankama_id:
           type: integer
@@ -5399,6 +5411,10 @@ components:
         type:
           $ref: "#/components/schemas/TranslatedId"
         is_weapon:
+          type: boolean
+        enhanceable:
+          description: "Whether smithmagic can modify the item, from the game's own\
+            \ item flag (ItemFlags.Enhanceable)."
           type: boolean
         level:
           type: integer
@@ -5430,57 +5446,58 @@ components:
         id: wl02ch9nip85b
     Weapon:
       example:
-        critical_hit_probability: 5
-        parent_set: ""
-        level: 6
-        is_weapon: true
-        recipe:
-        - quantity: 5
-          item_subtype: item_subtype
-          item_ankama_id: 1
-        - quantity: 5
-          item_subtype: item_subtype
-          item_ankama_id: 1
+        ankama_id: 0
+        name: name
         description: description
+        type:
+          id: 6
+          name: name
+        is_weapon: true
+        enhanceable: true
+        level: 6
+        pods: 1
         image_urls:
-          sd: sd
           icon: icon
+          sd: sd
           hq: hq
           hd: hd
+        effects:
+        - int_minimum: 1
+          int_maximum: 5
+          type:
+            id: 5
+            name: name
+            is_active: true
+            is_meta: true
+          ignore_int_min: true
+          ignore_int_max: true
+          formatted: formatted
+        - int_minimum: 1
+          int_maximum: 5
+          type:
+            id: 5
+            name: name
+            is_active: true
+            is_meta: true
+          ignore_int_min: true
+          ignore_int_max: true
+          formatted: formatted
+        conditions: ""
+        critical_hit_probability: 5
+        critical_hit_bonus: 5
+        max_cast_per_turn: 2
+        ap_cost: 7
         range:
           min: 2
           max: 4
-        type:
-          name: name
-          id: 6
-        effects:
-        - ignore_int_min: true
-          ignore_int_max: true
-          formatted: formatted
-          int_maximum: 5
-          type:
-            is_active: true
-            is_meta: true
-            name: name
-            id: 5
-          int_minimum: 1
-        - ignore_int_min: true
-          ignore_int_max: true
-          formatted: formatted
-          int_maximum: 5
-          type:
-            is_active: true
-            is_meta: true
-            name: name
-            id: 5
-          int_minimum: 1
-        max_cast_per_turn: 2
-        name: name
-        ap_cost: 7
-        pods: 1
-        conditions: ""
-        critical_hit_bonus: 5
-        ankama_id: 0
+        recipe:
+        - item_ankama_id: 1
+          item_subtype: item_subtype
+          quantity: 5
+        - item_ankama_id: 1
+          item_subtype: item_subtype
+          quantity: 5
+        parent_set: ""
       properties:
         ankama_id:
           type: integer
@@ -5494,6 +5511,10 @@ components:
           description: always true when the item is a weapon. Many fields are now
             available. Always check for this flag first when getting single equipment
             items.
+          type: boolean
+        enhanceable:
+          description: "Whether smithmagic can modify the item, from the game's own\
+            \ item flag (ItemFlags.Enhanceable)."
           type: boolean
         level:
           type: integer
@@ -5535,8 +5556,8 @@ components:
         id: 904f1afmcifdp
     ItemSubtype:
       example:
-        name_id: name_id
         ankama_id: 1
+        name_id: name_id
       properties:
         ankama_id:
           type: integer
@@ -5565,8 +5586,8 @@ components:
         id: kdx5a0h3kp09h
     TranslatedId:
       example:
-        name: name
         id: 6
+        name: name
       properties:
         id:
           description: unique
@@ -5582,8 +5603,8 @@ components:
       type: object
     MountFamily:
       example:
-        name: name
         ankama_id: 6
+        name: name
       properties:
         ankama_id:
           type: integer
@@ -5598,11 +5619,11 @@ components:
         id: 7v7yek19r0zo5
     Error:
       example:
-        code: code
-        details: details
-        error: error
-        message: message
         status: 5
+        error: error
+        code: code
+        message: message
+        details: details
       properties:
         status:
           description: HTTP status code
@@ -5636,25 +5657,25 @@ components:
         id: 5skvt5sqsw5ic
     Almanax:
       example:
-        date: date
-        reward_kamas: 1
         bonus:
           description: description
           type:
-            name: name
             id: id
-        reward_xp: 5
+            name: name
+        date: date
         tribute:
           item:
-            subtype: subtype
-            name: name
+            ankama_id: 0
             image_urls:
-              sd: sd
               icon: icon
+              sd: sd
               hq: hq
               hd: hd
-            ankama_id: 0
+            name: name
+            subtype: subtype
           quantity: 6
+        reward_kamas: 1
+        reward_xp: 5
       properties:
         bonus:
           $ref: "#/components/schemas/Almanax_bonus"
@@ -5685,18 +5706,18 @@ components:
     CreateTwitterWebhook:
       description: ""
       example:
-        subscriptions:
-        - subscriptions
-        - subscriptions
-        preview_length: 280
-        format: discord
-        blacklist:
-        - blacklist
-        - blacklist
-        callback: https://discord.com/api/webhooks/XYZ
         whitelist:
         - whitelist
         - whitelist
+        blacklist:
+        - blacklist
+        - blacklist
+        subscriptions:
+        - subscriptions
+        - subscriptions
+        format: discord
+        preview_length: 280
+        callback: https://discord.com/api/webhooks/XYZ
       properties:
         whitelist:
           items:
@@ -5749,18 +5770,18 @@ components:
     CreateRSSWebhook:
       description: ""
       example:
-        subscriptions:
-        - subscriptions
-        - subscriptions
-        preview_length: 2000
-        format: discord
-        blacklist:
-        - blacklist
-        - blacklist
-        callback: https://discord.com/api/webhooks/XYZ
         whitelist:
         - whitelist
         - whitelist
+        blacklist:
+        - blacklist
+        - blacklist
+        subscriptions:
+        - subscriptions
+        - subscriptions
+        format: discord
+        preview_length: 2000
+        callback: https://discord.com/api/webhooks/XYZ
       properties:
         whitelist:
           items:
@@ -5815,16 +5836,16 @@ components:
     PutRSSWebhook:
       description: ""
       example:
+        whitelist:
+        - whitelist
+        - whitelist
+        blacklist:
+        - blacklist
+        - blacklist
         subscriptions:
         - subscriptions
         - subscriptions
         preview_length: 2000
-        blacklist:
-        - blacklist
-        - blacklist
-        whitelist:
-        - whitelist
-        - whitelist
       properties:
         whitelist:
           items:
@@ -5860,16 +5881,16 @@ components:
     PutTwitterWebhook:
       description: ""
       example:
+        whitelist:
+        - whitelist
+        - whitelist
+        blacklist:
+        - blacklist
+        - blacklist
         subscriptions:
         - subscriptions
         - subscriptions
         preview_length: 280
-        blacklist:
-        - blacklist
-        - blacklist
-        whitelist:
-        - whitelist
-        - whitelist
       properties:
         whitelist:
           items:
@@ -5907,29 +5928,29 @@ components:
         id: omtuayunn9wfk
     CreateAlmanaxWebhook:
       example:
-        weekly_weekday: sunday
-        subscriptions:
-        - subscriptions
-        - subscriptions
-        intervals:
-        - daily
-        iso_date: false
         bonus_whitelist:
         - bonus_whitelist
         - bonus_whitelist
+        bonus_blacklist:
+        - bonus_blacklist
+        - bonus_blacklist
+        subscriptions:
+        - subscriptions
+        - subscriptions
+        format: discord
+        callback: https://discord.com/api/webhooks/XYZ
         daily_settings:
           timezone: Europe/Paris
           midnight_offset: 0
+        iso_date: false
         mentions:
           kolossium-experience:
           - discord_id: 1234
             is_role: true
             ping_days_before: null
-        format: discord
-        callback: https://discord.com/api/webhooks/XYZ
-        bonus_blacklist:
-        - bonus_blacklist
-        - bonus_blacklist
+        intervals:
+        - daily
+        weekly_weekday: sunday
       properties:
         bonus_whitelist:
           description: "from all available bonuses (ids) from /dofus3/meta/{language}/almanax/bonuses"
@@ -6035,27 +6056,27 @@ components:
         id: pyyh22g8b7mk0
     PutAlmanaxWebhook:
       example:
-        weekly_weekday: sunday
-        subscriptions:
-        - subscriptions
-        - subscriptions
-        intervals:
-        - daily
-        iso_date: false
         bonus_whitelist:
         - bonus_whitelist
         - bonus_whitelist
+        bonus_blacklist:
+        - bonus_blacklist
+        - bonus_blacklist
+        subscriptions:
+        - subscriptions
+        - subscriptions
         daily_settings:
           timezone: Europe/Paris
           midnight_offset: 0
+        iso_date: false
         mentions:
           kolossium-experience:
           - discord_id: 1234
             is_role: true
             ping_days_before: null
-        bonus_blacklist:
-        - bonus_blacklist
-        - bonus_blacklist
+        intervals:
+        - daily
+        weekly_weekday: sunday
       properties:
         bonus_whitelist:
           description: |-
@@ -6143,21 +6164,21 @@ components:
         id: htkpa9vrybcye
     RssWebhook:
       example:
-        subscriptions:
-        - subscriptions
-        - subscriptions
-        updated_at: 2022-10-25T15:32:37.406281+02:00
-        preview_length: 2000
-        last_fired_at: 2022-10-25T15:35:37.10324+02:00
-        format: discord
-        blacklist:
-        - blacklist
-        - blacklist
-        created_at: 2022-10-25T15:32:37.406281+02:00
         id: id
         whitelist:
         - whitelist
         - whitelist
+        blacklist:
+        - blacklist
+        - blacklist
+        subscriptions:
+        - subscriptions
+        - subscriptions
+        format: discord
+        preview_length: 2000
+        created_at: 2022-10-25T15:32:37.406281+02:00
+        last_fired_at: 2022-10-25T15:35:37.10324+02:00
+        updated_at: 2022-10-25T15:32:37.406281+02:00
       properties:
         id:
           type: string
@@ -6214,21 +6235,21 @@ components:
         id: e4x9508e2otmo
     TwitterWebhook:
       example:
-        subscriptions:
-        - subscriptions
-        - subscriptions
-        updated_at: 2022-10-25T15:32:37.406281+02:00
-        preview_length: 280
-        last_fired_at: 2022-10-25T15:35:37.10324+02:00
-        format: discord
-        blacklist:
-        - blacklist
-        - blacklist
-        created_at: 2022-10-25T15:32:37.406281+02:00
         id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
         whitelist:
         - whitelist
         - whitelist
+        blacklist:
+        - blacklist
+        - blacklist
+        subscriptions:
+        - subscriptions
+        - subscriptions
+        format: discord
+        preview_length: 280
+        created_at: 2022-10-25T15:32:37.406281+02:00
+        last_fired_at: 2022-10-25T15:35:37.10324+02:00
+        updated_at: 2022-10-25T15:32:37.406281+02:00
       properties:
         id:
           format: uuid
@@ -6291,31 +6312,31 @@ components:
     AlmanaxWebhook:
       description: ""
       example:
-        weekly_weekday: sunday
-        subscriptions:
-        - subscriptions
-        - subscriptions
-        intervals:
-        - daily
-        iso_date: false
-        updated_at: 2000-01-23T04:56:07.000+00:00
-        last_fired_at: 2000-01-23T04:56:07.000+00:00
+        id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
         daily_settings:
           timezone: Europe/Paris
           midnight_offset: 0
         bonus_whitelist:
         - bonus_whitelist
         - bonus_whitelist
+        bonus_blacklist:
+        - bonus_blacklist
+        - bonus_blacklist
+        subscriptions:
+        - subscriptions
+        - subscriptions
+        iso_date: false
         mentions:
           kolossium-experience:
           - discord_id: 1234
             is_role: true
             ping_days_before: null
+        intervals:
+        - daily
+        weekly_weekday: sunday
         created_at: 2000-01-23T04:56:07.000+00:00
-        bonus_blacklist:
-        - bonus_blacklist
-        - bonus_blacklist
-        id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        last_fired_at: 2000-01-23T04:56:07.000+00:00
+        updated_at: 2000-01-23T04:56:07.000+00:00
       properties:
         id:
           format: uuid
@@ -6444,19 +6465,19 @@ components:
         id: kan42tn0dy7yf
     GameSearch:
       example:
+        ankama_id: 0
         name: name
         type:
           name_id: name_id
         item_fields:
-          level: 6
-          image_urls:
-            sd: sd
-            icon: icon
-            hq: hq
-            hd: hd
           type:
             name_id: name_id
-        ankama_id: 0
+          level: 6
+          image_urls:
+            icon: icon
+            sd: sd
+            hq: hq
+            hd: hd
       properties:
         ankama_id:
           type: integer
@@ -6488,14 +6509,14 @@ components:
         id: ix89xa48iwyu1
     GameSearchItem:
       example:
-        level: 6
-        image_urls:
-          sd: sd
-          icon: icon
-          hq: hq
-          hd: hd
         type:
           name_id: name_id
+        level: 6
+        image_urls:
+          icon: icon
+          sd: sd
+          hq: hq
+          hd: hd
       properties:
         type:
           $ref: "#/components/schemas/GameSearchType"
@@ -6512,9 +6533,9 @@ components:
         id: w969rujdj0538
     Version:
       example:
+        version: version
         release: release
         update_stamp: update_stamp
-        version: version
       properties:
         version:
           type: string
@@ -6531,8 +6552,8 @@ components:
           update_stamp: 2024-11-28T22:25:42.062971457+01:00
     get_meta_almanax_bonuses_200_response_inner:
       example:
-        name: name
         id: id
+        name: name
       properties:
         id:
           type: string
@@ -6562,8 +6583,8 @@ components:
       example:
         description: description
         type:
-          name: name
           id: id
+          name: name
       properties:
         description:
           type: string
@@ -6572,14 +6593,14 @@ components:
       type: object
     Almanax_tribute_item:
       example:
-        subtype: subtype
-        name: name
+        ankama_id: 0
         image_urls:
-          sd: sd
           icon: icon
+          sd: sd
           hq: hq
           hd: hd
-        ankama_id: 0
+        name: name
+        subtype: subtype
       properties:
         ankama_id:
           type: integer
@@ -6593,14 +6614,14 @@ components:
     Almanax_tribute:
       example:
         item:
-          subtype: subtype
-          name: name
+          ankama_id: 0
           image_urls:
-            sd: sd
             icon: icon
+            sd: sd
             hq: hq
             hd: hd
-          ankama_id: 0
+          name: name
+          subtype: subtype
         quantity: 6
       properties:
         item:

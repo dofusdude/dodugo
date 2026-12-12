@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **Conditions** | Pointer to [**NullableConditionNode**](ConditionNode.md) |  | [optional] 
 **Effects** | Pointer to [**[]Effect**](Effect.md) |  | [optional] 
 **IsWeapon** | Pointer to **NullableBool** |  | [optional] 
+**Enhanceable** | Pointer to **NullableBool** | Whether smithmagic can modify the item, from the game&#39;s own item flag (ItemFlags.Enhanceable). Only present when requested with fields[item]&#x3D;enhanceable. | [optional] 
 **Pods** | Pointer to **NullableInt32** |  | [optional] 
 **ParentSet** | Pointer to [**NullableTranslatedId**](TranslatedId.md) |  | [optional] 
 **CriticalHitProbability** | Pointer to **NullableInt32** |  | [optional] 
@@ -341,6 +342,41 @@ HasIsWeapon returns a boolean if a field has been set.
 `func (o *ListItem) UnsetIsWeapon()`
 
 UnsetIsWeapon ensures that no value is present for IsWeapon, not even an explicit nil
+### GetEnhanceable
+
+`func (o *ListItem) GetEnhanceable() bool`
+
+GetEnhanceable returns the Enhanceable field if non-nil, zero value otherwise.
+
+### GetEnhanceableOk
+
+`func (o *ListItem) GetEnhanceableOk() (*bool, bool)`
+
+GetEnhanceableOk returns a tuple with the Enhanceable field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEnhanceable
+
+`func (o *ListItem) SetEnhanceable(v bool)`
+
+SetEnhanceable sets Enhanceable field to given value.
+
+### HasEnhanceable
+
+`func (o *ListItem) HasEnhanceable() bool`
+
+HasEnhanceable returns a boolean if a field has been set.
+
+### SetEnhanceableNil
+
+`func (o *ListItem) SetEnhanceableNil(b bool)`
+
+ SetEnhanceableNil sets the value for Enhanceable to be an explicit nil
+
+### UnsetEnhanceable
+`func (o *ListItem) UnsetEnhanceable()`
+
+UnsetEnhanceable ensures that no value is present for Enhanceable, not even an explicit nil
 ### GetPods
 
 `func (o *ListItem) GetPods() int32`

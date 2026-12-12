@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **Description** | Pointer to **string** |  | [optional] 
 **Type** | Pointer to [**TranslatedId**](TranslatedId.md) |  | [optional] 
 **IsWeapon** | Pointer to **bool** | always true when the item is a weapon. Many fields are now available. Always check for this flag first when getting single equipment items. | [optional] 
+**Enhanceable** | Pointer to **bool** | Whether smithmagic can modify the item, from the game&#39;s own item flag (ItemFlags.Enhanceable). | [optional] 
 **Level** | Pointer to **int32** |  | [optional] 
 **Pods** | Pointer to **int32** |  | [optional] 
 **ImageUrls** | Pointer to [**Images**](Images.md) |  | [optional] 
@@ -165,6 +166,31 @@ SetIsWeapon sets IsWeapon field to given value.
 `func (o *Weapon) HasIsWeapon() bool`
 
 HasIsWeapon returns a boolean if a field has been set.
+
+### GetEnhanceable
+
+`func (o *Weapon) GetEnhanceable() bool`
+
+GetEnhanceable returns the Enhanceable field if non-nil, zero value otherwise.
+
+### GetEnhanceableOk
+
+`func (o *Weapon) GetEnhanceableOk() (*bool, bool)`
+
+GetEnhanceableOk returns a tuple with the Enhanceable field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEnhanceable
+
+`func (o *Weapon) SetEnhanceable(v bool)`
+
+SetEnhanceable sets Enhanceable field to given value.
+
+### HasEnhanceable
+
+`func (o *Weapon) HasEnhanceable() bool`
+
+HasEnhanceable returns a boolean if a field has been set.
 
 ### GetLevel
 

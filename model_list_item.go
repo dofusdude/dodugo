@@ -30,6 +30,8 @@ type ListItem struct {
 	Conditions NullableConditionNode `json:"conditions,omitempty"`
 	Effects []Effect `json:"effects,omitempty"`
 	IsWeapon NullableBool `json:"is_weapon,omitempty"`
+	// Whether smithmagic can modify the item, from the game's own item flag (ItemFlags.Enhanceable). Only present when requested with fields[item]=enhanceable.
+	Enhanceable NullableBool `json:"enhanceable,omitempty"`
 	Pods NullableInt32 `json:"pods,omitempty"`
 	ParentSet NullableTranslatedId `json:"parent_set,omitempty"`
 	CriticalHitProbability NullableInt32 `json:"critical_hit_probability,omitempty"`
@@ -408,6 +410,48 @@ func (o *ListItem) UnsetIsWeapon() {
 	o.IsWeapon.Unset()
 }
 
+// GetEnhanceable returns the Enhanceable field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListItem) GetEnhanceable() bool {
+	if o == nil || IsNil(o.Enhanceable.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.Enhanceable.Get()
+}
+
+// GetEnhanceableOk returns a tuple with the Enhanceable field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListItem) GetEnhanceableOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Enhanceable.Get(), o.Enhanceable.IsSet()
+}
+
+// HasEnhanceable returns a boolean if a field has been set.
+func (o *ListItem) HasEnhanceable() bool {
+	if o != nil && o.Enhanceable.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEnhanceable gets a reference to the given NullableBool and assigns it to the Enhanceable field.
+func (o *ListItem) SetEnhanceable(v bool) {
+	o.Enhanceable.Set(&v)
+}
+// SetEnhanceableNil sets the value for Enhanceable to be an explicit nil
+func (o *ListItem) SetEnhanceableNil() {
+	o.Enhanceable.Set(nil)
+}
+
+// UnsetEnhanceable ensures that no value is present for Enhanceable, not even an explicit nil
+func (o *ListItem) UnsetEnhanceable() {
+	o.Enhanceable.Unset()
+}
+
 // GetPods returns the Pods field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ListItem) GetPods() int32 {
 	if o == nil || IsNil(o.Pods.Get()) {
@@ -731,6 +775,9 @@ func (o ListItem) ToMap() (map[string]interface{}, error) {
 	}
 	if o.IsWeapon.IsSet() {
 		toSerialize["is_weapon"] = o.IsWeapon.Get()
+	}
+	if o.Enhanceable.IsSet() {
+		toSerialize["enhanceable"] = o.Enhanceable.Get()
 	}
 	if o.Pods.IsSet() {
 		toSerialize["pods"] = o.Pods.Get()
